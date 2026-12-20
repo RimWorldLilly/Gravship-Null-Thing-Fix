@@ -3,21 +3,35 @@
   <name>Gravship Null Thing Fix</name>
   <packageId>Lilly.GravshipNullThingFix</packageId>
   <author>Lilly</author>
-  <supportedVersions>
-    <li>1.7</li>
-  </supportedVersions>
+  <url>https://github.com/RimWorldLilly/Gravship-Null-Thing-Fix</url>
+  <supportedVersions><li>1.7</li></supportedVersions>
   <modDependencies>
-    <li>
-      <packageId>brrainz.harmony</packageId>
-      <displayName>Harmony</displayName>
-      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
-    </li>
+    <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl></li>
   </modDependencies>
-  <loadAfter>
-    <li>brrainz.harmony</li>
-  </loadAfter>
-  <description>Skips invalid Thing arguments in Gravship.AddThing and safely handles a pawn carry-drop that reports success without producing a Thing. This prevents NullReferenceExceptions during gravship capture while leaving normal carry-drop behavior unchanged.
+  <loadAfter><li>brrainz.harmony</li></loadAfter>
+  <description>중력 부양선이 물건을 수집하는 Gravship.AddThing 처리 중 null Thing 또는 유효하지 않은 Pawn 운반 참조로 인해 발생할 수 있는 예외를 방지하는 RimWorld 1.7용 Harmony 패치입니다. 일반적인 운반·드롭 동작 전체를 변경하지 않고 Gravship.AddThing 호출 범위에 맞춰 보조 검사를 적용합니다.
 
-Gravship.AddThing에 유효하지 않은 Thing이 전달되는 경우 해당 호출을 건너뜁니다. 또한 Pawn이 든 물건을 떨어뜨릴 때 성공으로 반환했지만 결과 Thing이 null인 예외 상황을 안전하게 처리해 중력선 포획 중 NullReferenceException을 방지합니다. 일반적인 드롭 동작에는 영향을 주지 않습니다.</description>
-  <modVersion>1.0.0</modVersion>
+[주요 기능]
+• 입력 Thing 확인: Gravship.AddThing에 전달된 Thing이 null이거나 Thing.def가 null이면 원본 메서드를 실행하지 않습니다.
+• Pawn 운반기 확인: 인수가 Pawn인 경우 carryTracker가 null이면 해당 AddThing 호출을 건너뜁니다.
+• 드롭 결과 검증: Gravship.AddThing 처리 중 Pawn_CarryTracker.TryDropCarriedThing이 성공(true)을 반환했더라도 출력 Thing이 null이면 결과를 실패(false)로 바꿉니다.
+• 범위 제한: ThreadStatic 호출 깊이 값을 사용해 현재 Gravship.AddThing 내부에서 발생한 드롭에만 결과 검사를 적용합니다. 메서드 종료 시 원래 깊이를 복원하므로 일반적인 Pawn 운반 처리에는 영향을 주지 않습니다.
+
+[적용 범위 및 의존성]
+• 이 패치는 중력선 물건 수집 경로의 유효하지 않은 참조를 방어합니다. 모든 NullReferenceException을 해결하거나 null 참조를 전역적으로 무시하는 모드는 아닙니다.
+• 유효하지 않은 입력은 Gravship.AddThing 단계에서 건너뛰며, 정상적인 Thing 전달과 일반 드롭 결과는 기존 동작을 유지합니다.
+• Harmony가 필요합니다.
+
+English
+A targeted RimWorld 1.7 Harmony patch for invalid Thing references encountered while a Gravship collects objects through Gravship.AddThing.
+
+[Features]
+• Skips Gravship.AddThing when its Thing argument is null, its Def is null, or the argument is a Pawn without a carry tracker.
+• While Gravship.AddThing is active, checks the result of Pawn_CarryTracker.TryDropCarriedThing. If it reports success but returns a null Thing, the result is changed to failure.
+• Uses a thread-local call-depth guard so the carry-drop result adjustment is scoped to Gravship.AddThing and does not change unrelated carry/drop operations.
+
+This is a narrow defensive fix, not a global NullReferenceException suppressor. Valid Thing and ordinary carry/drop behavior are left to the original game code. Harmony is required.
+
+More details &amp; source code: https://github.com/RimWorldLilly/Gravship-Null-Thing-Fix#readme</description>
+  <modVersion IgnoreIfNoMatchingField="True">1.0.4</modVersion>
 </ModMetaData>

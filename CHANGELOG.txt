@@ -1,1 +1,4 @@
+v1.0.4
+- [문서] About.xml 설명을 Gravship.AddThing 입력 검사, Pawn carryTracker 확인, 호출 범위 내 드롭 결과 보정에 맞춰 한국어/영어로 상세화
+
 v1.0.0
