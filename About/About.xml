@@ -4,6 +4,7 @@
   <packageId>Lilly.GravshipNullThingFix</packageId>
   <author>Lilly</author>
   <url>https://github.com/RimWorldLilly/Gravship-Null-Thing-Fix</url>
+  <modIconPath>Lilly_64</modIconPath>
   <supportedVersions><li>1.7</li></supportedVersions>
   <modDependencies>
     <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl></li>
@@ -33,5 +34,5 @@ A targeted RimWorld 1.7 Harmony patch for invalid Thing references encountered w
 This is a narrow defensive fix, not a global NullReferenceException suppressor. Valid Thing and ordinary carry/drop behavior are left to the original game code. Harmony is required.
 
 More details &amp; source code: https://github.com/RimWorldLilly/Gravship-Null-Thing-Fix#readme</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.0.4</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.0.5</modVersion>
 </ModMetaData>
